@@ -1,0 +1,136 @@
+<html>
+
+<head>
+  <link rel="stylesheet" href="./index.css">
+
+  <style>
+
+
+
+
+  </style>
+</head>
+
+<body style="background-color: black; color: white;">
+  <section class="section">
+    <div class="container">
+
+      <h1>Task Management</h1>
+      <div class="control-btn">
+      <button  id="addbtn">Add</textarea>
+        <img src="./static/add (1).png" alt="">
+      </button>
+       </div>
+      <div class="form" id="form">
+        <div class="vertical-align">
+        <input type="text" placeholder="Task name" class="head" id="head">
+        <textarea id="content" class="content" placeholder="Task Content" rows="5"></textarea>
+        <div class="options-select">
+          <label id="priority"> Set Priority </label>
+          <select name="" id="priority">
+          <option value=""> Set Priority  </option>
+           <option value="Low">Low</option>
+          <option value="Medium"> Medium </option>
+          <option value="Urgent">Urgent </option>
+        </select>
+         
+        </div>
+        </div>
+          </div>
+        <div class="submitbtn-class">      
+            <button class="submitbtn" id="submit-btn-id" >            
+        Submit
+        </button> 
+        </div>
+            <div id="task-list" class="task-list"></div>
+            
+  </div>
+      </div>
+    </section>
+  </body>
+  <script>
+    //  const taskHandler = ()=>{
+
+    //   const task = document.getElementById("task_id")
+    // task.innerHTML = `
+    //       <div class="task" id="task_id"> 
+    //         <div class="input-align"> 
+    //         <input type="text" placeholder="Task name" class="head" id="head">  
+    //         <input type="text" placeholder="Task content" id="content" class="content">
+    //         </div>
+    //          <div class="options-select">
+    //           <label id="priority"> Set Priority </label>
+    //           <select name="" id="priority">
+    //           <option value=""> Please Select Task Priority  </option>
+    //            <option value="Low">Low </option>
+    //           <option value="Medium"> Medium </option>
+    //           <option value="Urgent">Urgent </option>
+    //         </select>
+
+    //         </div>
+    //         <div>
+    //            <button class="submit-btn-class" id="submit-btn-id">
+    //           <i class="fa-solid fa-plus"></i> Submit
+    //         </button> 
+    //           </div>
+    //         </div>
+
+    //         `
+    //         document.getElementById('add').addEventListener('click', taskHandler())
+    //       }
+    const form = document.getElementById('form')
+    addbtn.addEventListener('click', () => {
+      form.style.display = form.style.display === 'block' ? 'none' : 'block'
+      if (form.style.display === 'block') {
+        document.getElementById('head').focus()
+      }
+    })
+
+    const head = document.getElementById('head')
+    const content = document.getElementById('content')
+    const task = document.getElementById('container')
+    const submitbtn = document.getElementById('submit-btn-id')
+const taskList = document.getElementById('task-list')
+    const addTask = (event) => {
+
+
+      if (!head.value.trim()) {
+        alert(" Please add title for your task")
+        head.focus();
+        return
+      }
+      if (!content.value.trim()) {
+        alert(" Content filled can't be empty ")
+        content.focus()
+        return
+      }
+      const taskFromJs = document.createElement("div")
+      taskFromJs.className = 'add-task-div '
+      const title = document.createElement('h1')
+      title.textContent = head.value
+      const contentVal = document.createElement('p')
+      contentVal.textContent = content.value
+
+      taskFromJs.append(title, contentVal)
+      taskList.appendChild(taskFromJs)
+
+      if(submitbtn){
+        form.style.display === 'block' ? 'none' : 'none' 
+      }
+
+    }
+    submitbtn.addEventListener('click', addTask)
+
+
+
+
+
+
+
+
+
+
+
+
+  </script>
+</html>

@@ -1,0 +1,93 @@
+<html>
+  <head>
+    <style>
+      .container{
+        width: 1200px;
+        height: 10vh;
+        border: 1px solid white;
+        margin: auto;
+        padding: auto;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        
+        
+      }
+      #btn1{
+        background-color: red;
+      }
+            #btn2{
+        background-color: blue;
+        width: 100px;
+      }      #btn3{
+        background-color: green;
+      }
+            #btn4{
+        background-color: yellow;
+      }
+            #btn5{
+        background-color: black;
+        color: white;
+      }
+            #btn6{
+        background-color: purple;
+      }
+               #btn7{
+        background-color: red;
+      }
+      #btn button
+      {
+        width: 150px;
+        height: 50px;
+        border-radius: 10px;
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body style="background-color: black; margin: auto; ">
+
+    <div class="container">
+      <div id="btn">
+        <button id="btn1" data-color="red" onclick="bgColorChanger('red')">red</button>
+        <button id="btn2" data-color="blue" onclick="bgColorChanger('blue')">blue</button>
+        <button id="btn3" data-j="green" onclick="bgColorChanger('green')" >green</button>
+        <button id="btn4" data-j="yellow" onclick="bgColorChanger('yellow')" >yellow</button>
+        <button id="btn5" data-color="black" onclick="bgColorChanger('black')" >black</button>
+        <button id="btn6" data-color="purple" onclick="bgColorChanger('purple')" >purple</button>
+        <button id="btn7"  onclick="bgColorChanger('red')" >default</button>
+      </div>
+
+
+    </div>
+
+  </body>
+</html>
+<script>
+  document.getElementById("btn").addEventListener("click",(e)=>{
+    if( e.target.tagName === "BUTTON"){
+       document.body.style.backgroundColor = e.target.dataset.j
+       document.body.style.backgroundColor = e.target.dataset.color
+
+       
+        // any element or tag start wth data- avalable as element.dataset.name(follow up)
+    }
+  })
+
+  const bgColorChanger = (color) =>{
+    
+    document.body.style.backgroundColor = color;
+    // const ele = document.getElementById("btn")
+    // const btnTag = document.getElementsByTagName("button")
+    // for ( let u = 0; u< btnTag.length; u++ ){
+    //   console.log(btnTag[u])
+    //   btnTag[u].addEventListener("click",(e)=>{
+    //     btnTag[u].style.backgroundColor(e)
+        
+    //   })
+  // }
+  }
+  // bgColorChanger()
+
+</script>

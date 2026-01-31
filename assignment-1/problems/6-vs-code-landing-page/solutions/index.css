@@ -1,0 +1,150 @@
+.container{
+  display: flex;
+  color: white;
+  height: 10vh;
+  border: 1px solid white;
+  width: 1400px;
+  margin: auto;
+  padding: auto;
+  justify-content: space-between;
+  align-items: center;
+
+}
+.left-topbar{
+  display: flex;
+  border: 1px solid white;
+  align-items: center;
+  justify-content: center;
+ 
+
+
+
+}
+.header{
+  color: white;
+  display: flex;
+  gap: 5px;
+  opacity: 75%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid white;
+  margin: 10px;
+}
+.download-button{
+  background-color: aqua ;
+  border-radius: 8px;
+  transition: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  transform: scale(100px);
+  width: 125px;
+  height: 40px;
+  align-content: center;
+
+
+}
+.download-button:hover{
+  background-color: aquamarine;
+  opacity: 60%;
+  transition: ease-in-out 0.5s;
+
+
+}
+.navbar-link{
+  border: 1px solid white;
+  display: flex; 
+  gap: 15px;
+  font-size: large;
+  opacity: 75%;
+}
+.navbar-link a{
+  color: white;
+  font-size: 1rem;
+}
+.search-bar{
+  gap: 12px;
+  display: flex;
+}
+.search-bar input{
+  border-radius: 8px;
+  height: 30px;
+  width: 200px;
+  align-items: center;
+  
+}
+.hero{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid white;
+  height: 50vh;
+  width: 1400px;
+  margin: auto;
+  padding: auto
+
+}
+.banner h1{
+  font-size: 5rem;
+  color: white;
+  width: 700px;
+  text-align: center;
+  margin: 50px auto;
+}
+.Download-section{
+  border: 1px solid white;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  width: 600px;
+  height: 200px;
+  box-shadow: white 10px;
+  margin: auto;
+  align-items: center;
+  padding: auto;
+  background-color: rgb(50, 50, 50);
+}
+.download-btn button{
+  height: 50px;
+  width: 300px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 400;
+
+}
+.bottom-lnk {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid white;
+  width: 600px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+}
+.other-platform{
+  display: flex;
+  border: 1px solid white;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.bottom-lnk a{
+  color: white;
+  font-size: 1rem;;
+}
+.term-con{
+  border: 1px solid white;;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+}
+.card{
+  display: grid;
+  width: 1400px;
+  margin: 50px auto;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid white
+}
+
+
+

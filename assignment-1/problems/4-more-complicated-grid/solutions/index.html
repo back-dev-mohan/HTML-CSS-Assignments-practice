@@ -1,0 +1,60 @@
+<html>
+
+<head>
+  <style>
+    .container div{
+      /* border: 1px solid black; */
+      padding: 10px;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 300px;
+    }
+     .col-grid p{
+      font-size: 2rem;
+      color: black;
+      border: 1px solid white;
+      align-content: center;
+      
+     }
+     .left div{
+      font-size: 1rem;
+     }
+  </style>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body> 
+  <div class="container" style="width: 1200px; display: grid; background-color: blueviolet; grid-template-columns: 1fr 2fr;justify-content: center; margin: 0px auto; gap: 30px; padding: 20px; ">
+    <div class="left" style="background-color: red;  height: 300px;">
+  <div>
+    <div>
+    <h1>left</h1>
+    </div>
+    <div  >
+      <h1>text text text text text
+        text text text text text text text
+      </h1>
+    </div>
+  </div>
+  </div>
+  <div class="right">
+<div style="background-color: blue;">
+<div class="col-grid" >
+  <p>col1</p>
+  <p>col2</p>
+  <p>col3</p>
+  <p>col1</p>
+  <p>col2</p>
+  <p>col3</p>
+  <p>col1</p>
+  <p>col2</p>
+  <p>col3</p>
+</div>
+</div>
+</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<html>
+
+<head>
+<style>
+  .container{
+    width: 1200px;
+    height: 100vh;
+    border: 1px solid white;
+    margin: auto;
+
+
+  }
+
+  .result{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    border: 1px solid white;
+    background-color: blue;
+  }
+    .card{
+      padding: 10px;
+      text-align: center;
+      margin: auto;
+      height: 50vh;
+    background-color: green;
+    color: black;
+    border-radius: 10px;
+  }
+  .card h1{
+    top: 0;
+    font-size: 2rem;
+  }
+    .card p{
+      font-size: 1.5rem;
+      
+  }
+      .card img{
+        width: 200px;
+        height: 200px;
+        margin: auto;
+      
+  }
+  .input-align{
+    display: flex;
+    width: 1200px;
+    background-color: green;
+    border: 1px solid red;
+    margin: auto;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+    .input-align input{
+    height: 50px;
+    width: 300px;
+      border-radius: 12px;
+
+  }
+  .input-align button{
+    width: 150px;
+    height: 50px;
+    background-color: blue;
+    color: white;
+    border-radius: 12px;
+
+   
+
+  }
+    .input-align button:hover{
+    
+    background-color: white;
+    color: black;
+    transition: ease-in-out;
+    
+   
+
+  }
+  .seprator{
+    height: 0;
+    border: 1px solid white;
+    margin: 0px;
+    padding: 0px;
+  }
+  .card-content{
+      background-color: grey;
+  }
+</style>
+
+</head>
+<body style="background-color: black;">
+  <section class="container">
+  
+    <div class="input">
+    <!-- <div id=" btn " class="grid">
+    <button onclick="fetchPokemon()"></button>
+    </div> -->
+    <div class="input-align">
+      <input type="text" id="pokemon-input" placeholder="Enter Pokemon name">
+      <button onclick="fetchPokFromIp()" > Fetch Pok</button>
+
+      <!-- <input type="number" id="pokemon-input" placeholder="Enter Pokemon id" min="1"> -->
+      </div>
+    </div>
+    <div class="result" id="result">
+      <!-- <div class="grid"> -->
+
+      </div>
+    </div>
+
+
+  </section>
+
+</body>
+<script>
+  const fetchPokemon = async (id)=>{
+  const ele = document.getElementById('result')
+  ele.innerHTML = `<div>  Loading Pokemon... ${id}</div>`
+    const res = await fetch( `https://pokeapi.co/api/v2/pokemon/${id}`)
+    try{
+    if( !res.ok){
+      throw new Error(" Something went wrong")
+    }
+
+      const data = await res.json()
+    
+    // console.log("card s ths ", res)
+    console.log("data we get was that ", data)
+    const name = data.name;
+    const height = data.height;
+    const species = data.species.name;
+    const sprite = data.sprites || ''
+    const ablities = data.abilities.map((item)=>{
+      return {
+        name: item.ability.name,
+        hidden: item.ability.hidden
+      }
+
+    })
+    const abilityHTMl = ablities.map((item)=>{
+      `<li>
+      ${item.name}
+      ${item.hidden ? "(Hidden Ability)" : ""}
+    </li>`
+    }).join("")
+
+  ele.innerHTML = 
+  ` 
+  <div class="card" > 
+    <h1> Pokemon: ${name} </h1>
+    <div>
+   ${ sprite ? ` <img src="  ${sprite.front_default} " alt="${name}"  />`: `<div>No image found</div>` }
+    </div>
+    <div class="seprator"></div>
+    <div class=" card-content">
+    <p> Height: ${height} </P>
+    <p> Species: ${species} </P>
+          <p> Ability:  </p>
+<ul>${abilityHTMl} </ul> 
+</div>
+    </div> `
+  }catch(err){
+    console.error(err)
+    ele.innerHTML = `<div>Error fetching Pokemon ${id}</div> `
+  }
+
+  }
+  const fetchPokFromIp = ()=> {
+    const input = document.getElementById('pokemon-input').value
+    const id = Number(input) || 1
+    fetchPokemon(id)
+
+  }
+  // const createMultipleCards = async ()=>{
+    // const ele = document.getElementById('result')
+    // ele.innerHTML = ` `
+    //    const res = await fetch( `https://pokeapi.co/api/v2/pokemon/${id}`)
+    // try{
+    // if( !res.ok){
+    //   throw new Error(" Something went wrong")
+    // }
+
+      // const data = await res.json()
+      // const grid = document.getElementById('grid')
+      // const div = document.createElement('grid')
+      // div.className = "card"
+      // div.innerHTML = ` 
+      // <div class=" card">
+      //   <div>
+      //     <h1> Pokemon: ${data.name} </h1>
+      //     </div>
+      //     <div> 
+      //       <p></p>
+      //       <p></p>
+      //       <p></p>
+
+      //       <p></p>
+
+            
+            
+            
+      //       </div>
+
+        
+        
+        
+        
+      // </div>`
+    // grid.innerHTML = data.map((item)=>{
+    //   <div class = "card" id=" ${item.id}">
+      
+    //     <h1> Pokemon: ${ data.name} </h1>
+    //     <div>
+    //       ${ sprites? <img src="" placeholer="" alt=""/> : `  <div >no image found </div>`     } 
+
+    //       <p>Height: ${data.height}</p>
+    //       <p>Species: ${data.species.name} </p>
+    //       <p> Generation: ${ data.past_abilities[0].generation.name}   </p>
+
+    //       </div>
+       
+        
+
+        
+        
+        
+    //     </div>
+  //   })
+
+
+  // }catch(err)
+  // {
+    
+  // }
+// }
+  // fetchPokemon()
+</script>
+</html>

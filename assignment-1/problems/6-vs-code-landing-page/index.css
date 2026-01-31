@@ -10,6 +10,11 @@ a {
     text-decoration: none;
     color: #0078d4;
 }
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;;
+}
 
 .buttonBanner {
     color: #9ba3b4;
@@ -48,7 +53,6 @@ a {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
 }
 
 .verticalCenter {
